@@ -1621,13 +1621,13 @@ const DATA = {
   "status": "active",
   "setupTag": "REALIZED TOUCH → BALANCED · OFF-MENU · ATTEMPT 3",
   "live": {
-    "state": "LIVE · 3 BRACKETS = 390 · STOPS LOCK +$10,031",
+    "state": "LIVE · 3 BRACKETS = 390 · STOPS LOCK +$9,751",
     "position": "SHORT 3.90 BTC @ $49,745.21",
     "stop": {
-      "price": "$47,180",
-      "note": "the 90 at $47,150"
+      "price": "$47,245",
+      "note": "all three brackets"
     },
-    "risk": "+$10,031 locked",
+    "risk": "+$9,751 locked",
     "targets": [
       {
         "label": "TP1",
@@ -1653,8 +1653,8 @@ const DATA = {
     "move": {
       "from": "$49,745.21",
       "to": "$37,900",
-      "mark": "$43,300",
-      "markAt": "12/5 12:20"
+      "mark": "$44,520",
+      "markAt": "12/5 12:42"
     }
   },
   "structure": {
@@ -1667,7 +1667,7 @@ const DATA = {
   "strip": [
     {
       "ref": "stop",
-      "then": "FLAT 390 · +$10,031",
+      "then": "FLAT 390 · +$9,751",
       "armed": "order"
     },
     {
@@ -1694,7 +1694,7 @@ const DATA = {
   "ticket": {
     "planned": "no card before the fill · from the orders: 300 limit + 90 market · SL $50,425 / $50,420 · TP $38,300 ×390",
     "actual": "390 filled avg $49,745.21 (300 @ $49,743.03 · 90 @ $49,752.44) · brackets attached, later re-split 90 / 150 / 150",
-    "risk": "$2,646.70 at the fill · 16.9R · now none: a stop-out pays +$10,031, all targets +$42,908",
+    "risk": "$2,646.70 at the fill · 16.9R · now none: a stop-out pays +$9,751, all targets +$42,908",
     "exception": "entry 4 on the idea (short, short, long, short) · realized before this fill −$2,762.15 gross · a stop at the fill would have put the structure at −$5,408.85, over the $4,000 budget"
   },
   "audit": [
@@ -1718,28 +1718,28 @@ const DATA = {
     },
     {
       "tag": "83695697",
-      "time": "12/5 11:19",
+      "time": "12/5 12:42",
       "side": "BUY",
       "cts": 90,
-      "price": "SL $47,150 / TP $40,470",
+      "price": "SL $47,245 / TP $40,470",
       "fee": "—",
       "note": "bracket · OPEN on the API"
     },
     {
       "tag": "7686a275",
-      "time": "12/5 11:19",
+      "time": "12/5 12:42",
       "side": "BUY",
       "cts": 150,
-      "price": "SL $47,180 / TP $38,550",
+      "price": "SL $47,245 / TP $38,550",
       "fee": "—",
       "note": "bracket · OPEN on the API"
     },
     {
       "tag": "18888126",
-      "time": "12/5 11:19",
+      "time": "12/5 12:42",
       "side": "BUY",
       "cts": 150,
-      "price": "SL $47,180 / TP $37,900",
+      "price": "SL $47,245 / TP $37,900",
       "fee": "—",
       "note": "bracket · OPEN on the API"
     }
@@ -1751,19 +1751,19 @@ const DATA = {
     "position": [
       {
         "k": "Order 3a — bracket 83695697 · OPEN",
-        "v": "SHORT 90 @ $49,745.21 avg · SL $47,150 · TP $40,470 = +$8,348"
+        "v": "SHORT 90 @ $49,745.21 avg · SL $47,245 · TP $40,470 = +$8,348"
       },
       {
         "k": "Order 3b — bracket 7686a275 · OPEN",
-        "v": "SHORT 150 @ $49,745.21 avg · SL $47,180 · TP $38,550 = +$16,793"
+        "v": "SHORT 150 @ $49,745.21 avg · SL $47,245 · TP $38,550 = +$16,793"
       },
       {
         "k": "Order 3c — bracket 18888126 · OPEN",
-        "v": "SHORT 150 @ $49,745.21 avg · SL $47,180 · TP $37,900 = +$17,768"
+        "v": "SHORT 150 @ $49,745.21 avg · SL $47,245 · TP $37,900 = +$17,768"
       },
       {
         "k": "Risk",
-        "v": "none · all stops = +$10,031 · all targets = +$42,908 · the idea so far: −$2,762.15 realized"
+        "v": "none · all stops = +$9,751 · all targets = +$42,908 · the idea so far: −$2,762.15 realized"
       }
     ],
     "levels": [
@@ -1772,8 +1772,8 @@ const DATA = {
         "value": "$49,745.21"
       },
       {
-        "name": "SL — above the 12/4 19:00 range high $46,200 plus his deviation buffer · the 90 sits 30 points lower at $47,150",
-        "value": "$47,180"
+        "name": "SL — above the 12/4 19:00 range high $46,200 plus his deviation buffer · same on all three brackets",
+        "value": "$47,245"
       },
       {
         "name": "Realized price — the re-entry level if stopped: a retest from below, stop above that wick (12/3 value, falling)",
@@ -1819,11 +1819,15 @@ const DATA = {
         "status": "met"
       },
       {
-        "label": "7. TP1 $40,470 → 90 off · TP2 $38,550 → 150 off",
+        "label": "7. ✘ 12/5 about 12:40 — stops moved UP from $47,150 / $47,180 to $47,245 on all three (65–95 points looser; the lock went from +$10,031 to +$9,751)",
+        "status": "failed"
+      },
+      {
+        "label": "8. TP1 $40,470 → 90 off · TP2 $38,550 → 150 off",
         "status": "pending"
       },
       {
-        "label": "8. Balanced tagged → TP3, flat, go to the long plan · or Sun 12/6 19:00 ET with no tag → flat",
+        "label": "9. Balanced tagged → TP3, flat, go to the long plan · or Sun 12/6 19:00 ET with no tag → flat",
         "status": "pending"
       }
     ],
@@ -1838,23 +1842,23 @@ const DATA = {
       },
       {
         "title": "Scenario table — rewritten 12/5 from Brendan's rulings",
-        "body": "<ul class=\"snips\"><li>Brendan's rows (12/4 19:25 and 12/5, in chat): hold all 390 · a stop-out is a small win, then get back in for the move lower · chop into Sunday = flat · at the tag, the long plan</li></ul><table class=\"scen\"><thead><tr><th>Scenario</th><th>Action</th><th>When</th><th>Exec?</th></tr></thead><tbody><tr><td>$47,150 / $47,180 trade</td><td>FLAT by the brackets, about +$10,031 · re-entry = the retest of realized from below, SL above that wick</td><td>any time</td><td>YES · order · the re-entry is awake only</td></tr><tr><td>$40,470 trades</td><td>90 off by the bracket</td><td>any time</td><td>YES · order</td></tr><tr><td>$38,550 trades</td><td>150 off by the bracket</td><td>any time</td><td>YES · order</td></tr><tr><td>Balanced is tagged · $37,900 fills</td><td>FLAT by the bracket · the long: plan card 'Long at the balanced tag' (1hr close back above, or the demand-zone retest)</td><td>3 of 5 past tags came on a weekend, 2 on a weeknight evening</td><td>YES · order · the long is awake only</td></tr><tr><td>Chop into the weekly close, no tag</td><td>FLAT</td><td>Sun 12/6 19:00 ET</td><td>MUST · calendar</td></tr><tr><td>A bracket is edited and the sizes no longer add up to the position</td><td>fix at once: resting size must equal the open position</td><td>at every edit</td><td>MUST</td></tr><tr><td>Anything not above</td><td>FLAT · rewrite in the morning</td><td>any time</td><td>MUST</td></tr></tbody></table><div class=\"scen-verdict\">RESTS: three brackets, exchange-enforced, 390 = the position · the re-entry and the long are awake-only</div>"
+        "body": "<ul class=\"snips\"><li>Brendan's rows (12/4 19:25 and 12/5, in chat): hold all 390 · a stop-out is a small win, then get back in for the move lower · chop into Sunday = flat · at the tag, the long plan</li></ul><table class=\"scen\"><thead><tr><th>Scenario</th><th>Action</th><th>When</th><th>Exec?</th></tr></thead><tbody><tr><td>$47,245 trades</td><td>FLAT by the brackets, about +$9,751 · re-entry = the retest of realized from below, SL above that wick</td><td>any time</td><td>YES · order · the re-entry is awake only</td></tr><tr><td>$40,470 trades</td><td>90 off by the bracket</td><td>any time</td><td>YES · order</td></tr><tr><td>$38,550 trades</td><td>150 off by the bracket</td><td>any time</td><td>YES · order</td></tr><tr><td>Balanced is tagged · $37,900 fills</td><td>FLAT by the bracket · the long: plan card 'Long at the balanced tag' (1hr close back above, or the demand-zone retest)</td><td>3 of 5 past tags came on a weekend, 2 on a weeknight evening</td><td>YES · order · the long is awake only</td></tr><tr><td>Chop into the weekly close, no tag</td><td>FLAT</td><td>Sun 12/6 19:00 ET</td><td>MUST · calendar</td></tr><tr><td>A bracket is edited and the sizes no longer add up to the position</td><td>fix at once: resting size must equal the open position</td><td>at every edit</td><td>MUST</td></tr><tr><td>Anything not above</td><td>FLAT · rewrite in the morning</td><td>any time</td><td>MUST</td></tr></tbody></table><div class=\"scen-verdict\">RESTS: three brackets, exchange-enforced, 390 = the position · the re-entry and the long are awake-only</div>"
       }
     ],
-    "notes": "Card rewritten 12/5 after the fill, at Brendan's instruction; the entry stays on record as unplanned. Owed: charts (HTF / MTF / LTF). The 90's stop sits 30 points under the other two. The long plan is in Trade Plans."
+    "notes": "Card rewritten 12/5 after the fill, at Brendan's instruction; the entry stays on record as unplanned. Owed: charts (HTF / MTF / LTF). The long plan is in Trade Plans."
   },
   "bear": {
     "label": "What kills it",
     "levels": [
       {
         "name": "SL",
-        "value": "$47,180 × 300 · $47,150 × 90"
+        "value": "$47,245 × 390"
       }
     ],
     "triggersLabel": "If it fires",
     "triggers": [
       {
-        "label": "The stops trade → flat by the brackets with about +$10,031 · the re-entry is the retest of realized from below",
+        "label": "The stops trade → flat by the brackets with about +$9,751 · the re-entry is the retest of realized from below",
         "status": "pending"
       }
     ]
@@ -1868,136 +1872,6 @@ const DATA = {
   // -----------------------------------------------------------------
   tradePlans: [
 
-{
-  "ticker": "BTC",
-  "direction": "long",
-  "status": "watching",
-  "setupTag": "PO3 · MANIPULATION UNDER THE RANGE · TAP 3",
-  "live": {
-    "state": "WAITING · 1 TAP IN · TAP 2 = CLOSE BELOW $51,266 THEN BACK ABOVE · NOTHING RESTING",
-    "position": "PLAN LONG BTC · entry and size set when tap 3 prints",
-    "stop": {
-      "price": "below tap 3",
-      "note": "set at tap 3"
-    },
-    "risk": "Create",
-    "targets": [
-      {
-        "label": "TP1",
-        "price": "$58,699"
-      },
-      {
-        "label": "TP2",
-        "price": "$64,635.40"
-      },
-      {
-        "label": "TP3",
-        "price": "$66,102.10"
-      }
-    ]
-  },
-  "structure": {
-    "schematic": "PO3: the 11/18–12/2 range ($64,526.70 top · $55,025.80 bottom) is the accumulation range · the 12/3 flush under the range low is the manipulation · the long is the expansion back through the range · a 3-tap in the manipulation zone is the entry structure, so targets are owed",
-    "taps4h": "tap 1 = the 12/3 low (in) · tap 2 = an hourly close below $51,266 and then back above it (not in) · tap 3 = the entry (not in) · Brendan 12/3: 'there is only one tap in … we need 2 more'",
-    "taps1h": "the taps are counted on the 1hr inside the manipulation zone · after tap 3: a curved move up through the 1hr BMSB, then the vertical move (his note on the chart)",
-    "entryType": "tap 3",
-    "confirmation": "BTC/VIX second weekly close back above 36.38 on Sun 12/6 would agree with the long"
-  },
-  "strip": [
-    {
-      "if": "1hr close below $51,266, then a close back above it",
-      "then": "TAP 2 IN · the short's add is taken out first · watch for tap 3",
-      "armed": "alert"
-    }
-  ],
-  "ticket": {
-    "planned": "long at tap 3 · standard futures sizing · SL below tap 3 · TP1 $58,699 · TP2 $64,635.40 · TP3 $66,102.10 (counts at tap 3)",
-    "actual": "—",
-    "risk": "standard convention ($1–2k · ≥5R), computed at tap 3"
-  },
-  "thesisOneLiner": "If the flush under the range is a manipulation, price closes below $51,266, reclaims it, and a third tap gives the long back up through the range. Each target is also where the next short is looked at.",
-  "bull": {
-    "label": "The plan — PO3 long from the manipulation zone",
-    "position": [
-      {
-        "k": "Order 1 — tap 3 · NOT RESTING (the taps are not in)",
-        "v": "LONG at tap 3 · SL below tap 3 · TP1 $58,699 · TP2 $64,635.40 · TP3 $66,102.10 · entry, stop and counts written when tap 3 prints"
-      },
-      {
-        "k": "Risk",
-        "v": "standard convention, computed at tap 3"
-      }
-    ],
-    "levels": [
-      {
-        "name": "Range high (fib 0) · HTF .382 $64,737.70",
-        "value": "$64,526.70"
-      },
-      {
-        "name": "Range low (fib 1) · the manipulation starts under it",
-        "value": "$55,025.80"
-      },
-      {
-        "name": "Tap-2 line — a close below, then back above",
-        "value": "$51,266"
-      },
-      {
-        "name": "TP1 — just under the S/R line $58,742 · also 'short from here'",
-        "value": "$58,699"
-      },
-      {
-        "name": "TP2 — the range high · also 'short from here'",
-        "value": "$64,635.40"
-      },
-      {
-        "name": "TP3 — between the −0.15 ($65,951.80) and −0.3 ($67,376.90) extensions",
-        "value": "$66,102.10"
-      }
-    ],
-    "triggersLabel": "Steps — in order",
-    "triggers": [
-      {
-        "label": "1. ✔ 12/3 — tap 1 in (the day's low) · plan drawn 19:42",
-        "status": "met"
-      },
-      {
-        "label": "2. Tap 2: 1hr close below $51,266, then back above",
-        "status": "pending"
-      },
-      {
-        "label": "3. Tap 3 prints → entry, stop and counts written, order placed",
-        "status": "pending"
-      }
-    ],
-    "details": [
-      {
-        "title": "The read — LTF (1hr): range, manipulation, taps and targets",
-        "chart": {
-          "src": "charts/BTC%20Current/BTCUSDT.P_2026-12-03_19-42%20LONG%201hr%20PO3%20range%20manipulation%20taps%20and%20targets.png",
-          "caption": "1H BTCUSDT.P Bybit · captured 12/3 19:42 · grey box = the range · pink box = the manipulation · blue path = the expected taps and the move up · targets labelled · card levels govern."
-        },
-        "body": "<ul class=\"snips\"><li>Setup: range $64,526.70 to $55,025.80; the 12/3 flush under the range low is read as the manipulation leg of a PO3</li><li>Read: one tap is in; tap 2 is a close below $51,266 and back above; tap 3 is the entry; then a curved move through the BMSB and the vertical move</li><li>Trigger: tap 3, entered the normal way with the stop below it</li><li>Targets: $58,699 · $64,635.40 · $66,102.10, each also a level to look at a short from</li><li>Why it matters to the live short: the same close below $51,266 is the short's add trigger; a reclaim takes that add out first</li><li>Tension: TP1 is above $55,140, and no past realized-touch case made a new high before the balanced tag, so reaching TP1 means that pattern has failed on its own terms</li></ul>"
-      }
-    ],
-    "notes": "Plan written 12/3 from Brendan's chart and his words in chat. Nothing rests until tap 3. Owed at tap 3: entry, stop, counts per target, expected days and the dead date."
-  },
-  "bear": {
-    "label": "What kills it",
-    "levels": [
-      {
-        "name": "No reclaim",
-        "value": "$51,266"
-      }
-    ],
-    "triggersLabel": "If it fires",
-    "triggers": [
-      {
-        "label": "A close below $51,266 that does not come back above → no tap 2, no long · the short's path to balanced is the live read",
-        "status": "pending"
-      }
-    ]
-  }
-},
 {
   "ticker": "BTC",
   "direction": "long",
