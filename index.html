@@ -1403,7 +1403,7 @@ const LB_READ = {
 // =============================================================
 const DATA = {
   asset: "BTC",
-  asOf: "2026-12-03",
+  asOf: "2026-12-05",
   // What to DO when in each state. Edit these to match your actual playbook.
   // The verdict banner reads from this map by the state label sync.py computes.
   actionByState: {
@@ -1619,62 +1619,71 @@ const DATA = {
   "ticker": "BTC",
   "direction": "short",
   "status": "active",
-  "setupTag": "REALIZED TOUCH → BALANCED · OFF-MENU · ATTEMPT 2",
+  "setupTag": "REALIZED TOUCH → BALANCED · OFF-MENU · ATTEMPT 3",
   "live": {
-    "state": "LIVE · BRACKET ATTACHED · ADD WAITS FOR A 1HR CLOSE BELOW $51,266",
-    "position": "SHORT 1.00 BTC @ $51,961.45",
+    "state": "LIVE · 3 BRACKETS = 390 · STOPS LOCK +$10,031",
+    "position": "SHORT 3.90 BTC @ $49,745.21",
     "stop": {
-      "price": "$55,140",
-      "note": "bracket · above the post-touch high $55,015"
+      "price": "$47,180",
+      "note": "the 90 at $47,150"
     },
-    "risk": "$3,178.55",
+    "risk": "+$10,031 locked",
     "targets": [
       {
         "label": "TP1",
-        "cts": 100,
-        "price": "$38,300"
+        "cts": 90,
+        "price": "$40,470"
+      },
+      {
+        "label": "TP2",
+        "cts": 150,
+        "price": "$38,550"
+      },
+      {
+        "label": "TP3",
+        "cts": 150,
+        "price": "$37,900"
       }
     ],
     "clock": {
-      "entered": "2026-12-03",
-      "expectedDays": 3,
+      "entered": "2026-12-04",
+      "expectedDays": 2,
       "deadline": "2026-12-06"
     },
     "move": {
-      "from": "$51,961.45",
-      "to": "$38,300",
-      "mark": "$52,595",
-      "markAt": "12/3 19:18"
-    },
-    "event": {
-      "label": "Jobs report (NFP)",
-      "date": "2026-12-04",
-      "when": "8:30am ET",
-      "action": "At the desk before the print · no action written in advance (Brendan 12/3)"
+      "from": "$49,745.21",
+      "to": "$37,900",
+      "mark": "$43,300",
+      "markAt": "12/5 12:20"
     }
   },
   "structure": {
-    "schematic": "No range and no tap count: a signal-pattern trade · the first touch of realized price ($52,869, the 12/3 04:00 ET candle) has run to balanced price ($38,212) inside the same weekly candle 5 of 5 times since 2012 · the target is a line, not a range target",
+    "schematic": "No range and no tap count: a signal-pattern trade · the first touch of realized price (12/3 04:00 ET) has run to balanced price inside the same weekly candle 5 of 5 times since 2012 · balanced was $37,833.20 on 12/3 (CryptoQuant) and is falling · the target is a line, not a range target",
     "taps4h": "none to number · off the entry menu",
     "taps1h": "—",
-    "entryType": "off-menu · marketable limit by hand after attempt 1 was stopped",
-    "confirmation": "the post-touch high ($55,015, 12/3 11:00 ET) is the invalidation: in 4 of 4 past cases on the hourly it was never retaken before the tag"
+    "entryType": "off-menu · the stop of the 12/4 long was the flip back short · 300 by limit and 90 at market, by hand",
+    "confirmation": "the post-touch high ($55,015, 12/3 11:00 ET) was never retaken before the tag in 4 of 4 past cases on the hourly · the working stop is now far inside it"
   },
   "strip": [
     {
       "ref": "stop",
-      "then": "FLAT ALL 100 · RETHINK",
+      "then": "FLAT 390 · +$10,031",
       "armed": "order"
     },
     {
       "ref": "tp1",
-      "then": "TAKE 100 · FLAT",
+      "then": "TAKE 90 · +$8,348",
       "armed": "order"
     },
     {
-      "if": "1hr close below $51,266 · candle inside the cap",
-      "then": "ADD · BOTH STOPS ABOVE THAT CANDLE'S HIGH",
-      "armed": "alert"
+      "ref": "tp2",
+      "then": "TAKE 150 · +$16,793",
+      "armed": "order"
+    },
+    {
+      "ref": "tp3",
+      "then": "TAKE 150 · FLAT",
+      "armed": "order"
     },
     {
       "if": "Sun 12/6 19:00 ET weekly close · no tag",
@@ -1683,91 +1692,138 @@ const DATA = {
     }
   ],
   "ticket": {
-    "planned": "no card before the fill · from the order: 100 @ $51,785 limit · SL $55,140 · TP $38,300 ×100",
-    "actual": "100 filled @ $51,961.45 · bracket attached",
-    "risk": "$3,178.55 · 4.3R",
-    "exception": "risk is over the $1–2k band and 4.3R is under the ≥5R convention · structure budget: $1,853.50 of $4,000 used, attempt 2 of 4 · a stop here = −$5,032 on the structure, $1,032 over · the remaining $2,146.50 covers 67 contracts at this stop, 100 are on"
+    "planned": "no card before the fill · from the orders: 300 limit + 90 market · SL $50,425 / $50,420 · TP $38,300 ×390",
+    "actual": "390 filled avg $49,745.21 (300 @ $49,743.03 · 90 @ $49,752.44) · brackets attached, later re-split 90 / 150 / 150",
+    "risk": "$2,646.70 at the fill · 16.9R · now none: a stop-out pays +$10,031, all targets +$42,908",
+    "exception": "entry 4 on the idea (short, short, long, short) · realized before this fill −$2,762.15 gross · a stop at the fill would have put the structure at −$5,408.85, over the $4,000 budget"
   },
   "audit": [
     {
-      "tag": "37bea5a9",
-      "time": "12/3 15:48",
+      "tag": "a3940bd9",
+      "time": "12/4 13:00",
       "side": "SELL",
-      "cts": 100,
-      "price": "$51,961.45",
-      "fee": "$47.37",
-      "note": "limit $51,785 · filled above the limit · bracket 43e94c6c OPEN"
+      "cts": 300,
+      "price": "$49,743.03",
+      "fee": "$137.46",
+      "note": "limit · bracket attached (stop $50,425 / TP $38,300), later replaced"
     },
     {
-      "tag": "43e94c6c",
-      "time": "12/3 15:48",
+      "tag": "7105e666",
+      "time": "12/4 13:11",
+      "side": "SELL",
+      "cts": 90,
+      "price": "$49,752.44",
+      "fee": "$41.24",
+      "note": "MARKET · bracket 83695697 attached"
+    },
+    {
+      "tag": "83695697",
+      "time": "12/5 11:19",
       "side": "BUY",
-      "cts": 100,
-      "price": "SL $55,140 / TP $38,300",
+      "cts": 90,
+      "price": "SL $47,150 / TP $40,470",
       "fee": "—",
-      "note": "bracket · OPEN at the card write"
+      "note": "bracket · OPEN on the API"
+    },
+    {
+      "tag": "7686a275",
+      "time": "12/5 11:19",
+      "side": "BUY",
+      "cts": 150,
+      "price": "SL $47,180 / TP $38,550",
+      "fee": "—",
+      "note": "bracket · OPEN on the API"
+    },
+    {
+      "tag": "18888126",
+      "time": "12/5 11:19",
+      "side": "BUY",
+      "cts": 150,
+      "price": "SL $47,180 / TP $37,900",
+      "fee": "—",
+      "note": "bracket · OPEN on the API"
     }
   ],
-  "thesisOneLiner": "Short the run from the first touch of realized price to balanced price, which has completed inside the touch week 5 of 5 times. Out above the post-touch high or at Sunday's weekly close.",
+  "thesisOneLiner": "Short the run from the first touch of realized price to balanced price. Three tranches at his S/R levels, the last just above balanced; the stops above Friday's range high lock a win. Flat at Sunday's weekly close if balanced is not tagged.",
   "bull": {
-    "label": "The trade — realized touch to balanced, attempt 2",
+    "label": "The trade — realized touch to balanced, attempt 3",
     "openPosition": true,
     "position": [
       {
-        "k": "Order 2 — re-entry by hand · FILLED 12/3 15:48 · bracket attached",
-        "v": "SHORT 100 @ $51,961.45 · SL $55,140 · TP $38,300 ×100"
+        "k": "Order 3a — bracket 83695697 · OPEN",
+        "v": "SHORT 90 @ $49,745.21 avg · SL $47,150 · TP $40,470 = +$8,348"
       },
       {
-        "k": "Add — on a 1hr close below $51,266 · NOT RESTING (close trigger, awake only)",
-        "v": "size = budget left ÷ (candle high − close) · both stops → above that candle's high · no add on a 2020-type candle, the 100 rides alone (his call at the close; the normal cases were 1.7 / 2.6 / 2.5% from close to stop, 2020 was 19.8%)"
+        "k": "Order 3b — bracket 7686a275 · OPEN",
+        "v": "SHORT 150 @ $49,745.21 avg · SL $47,180 · TP $38,550 = +$16,793"
+      },
+      {
+        "k": "Order 3c — bracket 18888126 · OPEN",
+        "v": "SHORT 150 @ $49,745.21 avg · SL $47,180 · TP $37,900 = +$17,768"
       },
       {
         "k": "Risk",
-        "v": "$3,178.55 · 4.3R to the TP · structure: $1,853.50 lost on attempt 1, attempt 2 of 4"
+        "v": "none · all stops = +$10,031 · all targets = +$42,908 · the idea so far: −$2,762.15 realized"
       }
     ],
     "levels": [
       {
-        "name": "Entry",
-        "value": "$51,961.45"
+        "name": "Entry (avg)",
+        "value": "$49,745.21"
       },
       {
-        "name": "SL — above the post-touch high $55,015 (12/3 11:00 ET)",
-        "value": "$55,140"
+        "name": "SL — above the 12/4 19:00 range high $46,200 plus his deviation buffer · the 90 sits 30 points lower at $47,150",
+        "value": "$47,180"
       },
       {
-        "name": "Realized price — first touched 12/3 04:00 ET · the re-entry level if the tightened stop goes",
-        "value": "$52,869"
+        "name": "Realized price — the re-entry level if stopped: a retest from below, stop above that wick (12/3 value, falling)",
+        "value": "$52,517"
       },
       {
-        "name": "Add trigger — a 1hr CLOSE below the lowest candle body",
-        "value": "$51,266"
+        "name": "TP1 — his S/R",
+        "value": "$40,470"
       },
       {
-        "name": "TP — just above balanced price ($38,212)",
-        "value": "$38,300"
+        "name": "TP2 — his S/R",
+        "value": "$38,550"
+      },
+      {
+        "name": "TP3 — just above balanced price ($37,833.20 on 12/3) · the main target",
+        "value": "$37,900"
       }
     ],
     "triggersLabel": "Steps — in order",
     "triggers": [
       {
-        "label": "1. ✘ 12/3 14:28 — attempt 1: short 100 @ $51,365 with no card · stop pulled in to $53,210 to get under $2k · stopped 15:14 (archived)",
+        "label": "1. ✘ 12/3 — attempt 1 stopped (−$1,853.50) · attempt 2 closed by hand 12/4 12:10 (+$1,350.95) · both archived",
         "status": "failed"
       },
       {
-        "label": "2. ✔ 12/3 15:48 — Order 2 filled · bracket attached · stop back above the post-touch high",
+        "label": "2. ✘ 12/4 12:25 — flipped long 400 with no card · stopped 13:00 (−$2,259.60, archived)",
+        "status": "failed"
+      },
+      {
+        "label": "3. ✔ 12/4 13:00 — short re-entered at the long's stop · 390 avg $49,745.21 · brackets attached",
         "status": "met"
       },
       {
-        "label": "3. ✔ 12/3 evening — card, add plan and scenario table written after the fill",
+        "label": "4. ✔ 12/4 evening — stops to break-even, then $48,885 · TP split 90 / 150 / 150",
         "status": "met"
       },
       {
-        "label": "4. 1hr close below $51,266 → add, both stops above that candle's high",
+        "label": "5. ✔ 12/4 18:00 — dump to $41,715, the hour closed $45,425 · held all 390 (his call)",
+        "status": "met"
+      },
+      {
+        "label": "6. ✔ 12/5 — stops tightened to $47,150 / $47,180 · 08:00 low $40,795, 325 points short of TP1",
+        "status": "met"
+      },
+      {
+        "label": "7. TP1 $40,470 → 90 off · TP2 $38,550 → 150 off",
         "status": "pending"
       },
       {
-        "label": "5. Balanced tagged → TP · or Sun 12/6 19:00 ET with no tag → flat",
+        "label": "8. Balanced tagged → TP3, flat, go to the long plan · or Sun 12/6 19:00 ET with no tag → flat",
         "status": "pending"
       }
     ],
@@ -1777,28 +1833,28 @@ const DATA = {
         "body": "<ul class=\"snips\"><li>Setup: realized, balanced, terminal price and CVDD from the CryptoQuant query, on the \"BTC Balance Price & Terminal Price\" chart</li><li>Read: after 180+ days without a touch, the first touch of realized price reached balanced price in the same weekly candle 5 of 5 times (Jan 2012, Oct 2014, Nov 2018, Mar 2020, Jun 2022); each weekly low went 2.4–9.8% through it</li><li>Trigger: the touch itself, 12/3 04:00 ET; the entry came 10 and 12 hours later, by hand</li><li>Invalidation: the post-touch high $55,015; 4 of 4 past cases never retook theirs before the tag (it printed 1–2 hours after the touch; this one printed 7 hours after)</li><li>Targets: balanced price $38,212, a 27.7% gap from realized; the past gaps were 19–24%</li><li>Why it is a punt: five cases; today already differs on timing and on the hours spent back above realized</li></ul>"
       },
       {
-        "title": "The add rule — tested on the hourly bars of the four cases with data",
-        "body": "<ul class=\"snips\"><li>Trigger: the first 1hr close below the lowest candle body after the post-touch high</li><li>Result: the trigger candle's high held to the tag in 2014, 2018 and 2020; in 2022 it was taken out 7 hours later by a push to 0.4% above realized, then the move resumed</li><li>Stop distance from the trigger close: 1.7% (2014), 2.6% (2018), 2.5% (2022) and 19.8% (2020, the candle fell 16% before it closed → no add)</li><li>Fast cases (2014, 2020): no retest of realized from below, so no add level exists there; the retest add is a slow-case entry (2018, 2022)</li><li>Trail after the add: the high of the whole leg since the previous new low was never taken out before the tag (0 of 10 legs); a tighter hourly trail was</li></ul>"
+        "title": "Stops and tranches — what was tested 12/4 and 12/5",
+        "body": "<ul class=\"snips\"><li>Targets: his S/R levels $40,470 and $38,550, then the last tranche just above balanced; balanced is the main target, the S/R levels are waypoints (his ruling 12/4)</li><li>Stop: above the 12/4 19:00 range high $46,200 plus his buffer; his read on his charts: past cases never came back for the range high</li><li>Hourly test (Bitstamp): a dump candle's high was retaken before the tag in 5 of 12 candles, all in 2018 and 2022; none in 2014 or 2020</li><li>Buffer: the 800 points above $46,350 cost $3,210 if the stop is hit; they pay if a touch of $46,350 is a sweep more than 9.8% of the time</li><li>Balanced: $37,833.20 on 12/3, down $388.53 in one day; TP3 left at $37,900</li></ul>"
       },
       {
-        "title": "Scenario table — written 12/3 evening, Brendan's rows first",
-        "body": "<ul class=\"snips\"><li>Brendan's rows (12/3 evening, in chat): $55,140 hit = something is different, rethink · a 1hr close below the lowest body → add and move both stops above that candle · if that stop goes it is the retest of realized, re-enter there · a 2020-type candle = no add · chop into Sunday = cut · the fear: wicked out, then it dumps</li></ul><table class=\"scen\"><thead><tr><th>Scenario</th><th>Action</th><th>When</th><th>Exec?</th></tr></thead><tbody><tr><td>$55,140 trades (a new high after the realized touch)</td><td>FLAT by the bracket · \"something is different\", rethink · the budget then allows one half-size confirmation entry</td><td>any time</td><td>YES · order</td></tr><tr><td>1hr CLOSE below $51,266, candle inside the cap</td><td>ADD at the close · move BOTH stops to above that candle's high · size = budget left ÷ (candle high − close)</td><td>awake only</td><td>YES awake · asleep = no add, the original stop stays</td></tr><tr><td>1hr close below $51,266 on a 2020-type candle (stop distance over the cap)</td><td>NO add · the 100 rides alone</td><td>awake only</td><td>YES</td></tr><tr><td>Wick below $51,266 that closes back above</td><td>nothing · not a trigger</td><td>any time</td><td>—</td></tr><tr><td>The tightened stop is hit at the retest of realized from below (the 2022 path)</td><td>the add loses about its stop distance (2.5% in 2022) · RE-ENTER at realized from below, SL above that wick · attempt 4, the last</td><td>awake only</td><td>YES awake</td></tr><tr><td>Wick-out, then a straight dump with no retest</td><td>accepted miss · no chase</td><td>any time</td><td>—</td></tr><tr><td>Balanced is tagged · TP $38,300 fills</td><td>FLAT by the bracket · the long: see the plan card 'Long at the balanced tag' (TP1 $47,107.70, then stop to BE) · every past tag rebounded 20%+ within 3 days</td><td>3 of 5 past tags came on a weekend, 2 on a weeknight evening</td><td>YES · order</td></tr><tr><td>Chop between $51,266 and $55,140 into the weekly close, no tag</td><td>FLAT · \"we know something is different\"</td><td>Sun 12/6 19:00 ET</td><td>MUST · calendar</td></tr><tr><td>Jobs report</td><td>at the desk before the print · no action written in advance</td><td>Fri 12/4 8:30am ET</td><td>YES</td></tr><tr><td>BTC/VIX second weekly close back above 36.38</td><td>the long signal on the ratified rule (BTC at the Sunday close, Schwab at Monday's open) · fits \"dump, then close above\"</td><td>Sun 12/6 close</td><td>YES</td></tr><tr><td>The add's bracket is REJECTED for margin</td><td>place the stop by hand at once, before anything else</td><td>at the add fill</td><td>MUST</td></tr><tr><td>IBIT 4 DEC puts (Schwab: 88 × 25P, 13 × 29P)</td><td>sell limits resting from the open · out of what is left by 3:00–3:30pm · never let one expire in the money</td><td>Fri 12/4</td><td>YES</td></tr><tr><td>Anything not above</td><td>FLAT · rewrite in the morning</td><td>any time</td><td>MUST</td></tr></tbody></table><div class=\"scen-verdict\">RESTS: the bracket (stop $55,140 / TP $38,300) is exchange-enforced · the add and the re-entry are awake-only · size stays 100 (Brendan 12/3)</div>"
+        "title": "Scenario table — rewritten 12/5 from Brendan's rulings",
+        "body": "<ul class=\"snips\"><li>Brendan's rows (12/4 19:25 and 12/5, in chat): hold all 390 · a stop-out is a small win, then get back in for the move lower · chop into Sunday = flat · at the tag, the long plan</li></ul><table class=\"scen\"><thead><tr><th>Scenario</th><th>Action</th><th>When</th><th>Exec?</th></tr></thead><tbody><tr><td>$47,150 / $47,180 trade</td><td>FLAT by the brackets, about +$10,031 · re-entry = the retest of realized from below, SL above that wick</td><td>any time</td><td>YES · order · the re-entry is awake only</td></tr><tr><td>$40,470 trades</td><td>90 off by the bracket</td><td>any time</td><td>YES · order</td></tr><tr><td>$38,550 trades</td><td>150 off by the bracket</td><td>any time</td><td>YES · order</td></tr><tr><td>Balanced is tagged · $37,900 fills</td><td>FLAT by the bracket · the long: plan card 'Long at the balanced tag' (1hr close back above, or the demand-zone retest)</td><td>3 of 5 past tags came on a weekend, 2 on a weeknight evening</td><td>YES · order · the long is awake only</td></tr><tr><td>Chop into the weekly close, no tag</td><td>FLAT</td><td>Sun 12/6 19:00 ET</td><td>MUST · calendar</td></tr><tr><td>A bracket is edited and the sizes no longer add up to the position</td><td>fix at once: resting size must equal the open position</td><td>at every edit</td><td>MUST</td></tr><tr><td>Anything not above</td><td>FLAT · rewrite in the morning</td><td>any time</td><td>MUST</td></tr></tbody></table><div class=\"scen-verdict\">RESTS: three brackets, exchange-enforced, 390 = the position · the re-entry and the long are awake-only</div>"
       }
     ],
-    "notes": "Card written 12/3 evening AFTER the fill, at Brendan's instruction; the entry itself stays on record as unplanned. Size stays at 100 (Brendan 12/3, over the remaining budget by his choice). Owed: charts (HTF / MTF / LTF). The two long plans are in Trade Plans."
+    "notes": "Card rewritten 12/5 after the fill, at Brendan's instruction; the entry stays on record as unplanned. Owed: charts (HTF / MTF / LTF). The 90's stop sits 30 points under the other two. The long plan is in Trade Plans."
   },
   "bear": {
     "label": "What kills it",
     "levels": [
       {
         "name": "SL",
-        "value": "$55,140 × 100"
+        "value": "$47,180 × 300 · $47,150 × 90"
       }
     ],
     "triggersLabel": "If it fires",
     "triggers": [
       {
-        "label": "$55,140 trades → flat by the bracket · a new high after the realized touch has not happened before the tag in any past case",
+        "label": "The stops trade → flat by the brackets with about +$10,031 · the re-entry is the retest of realized from below",
         "status": "pending"
       }
     ]
@@ -1951,30 +2007,18 @@ const DATA = {
     "state": "WAITING · BALANCED PRICE NOT TAGGED · NOTHING RESTING",
     "position": "PLAN LONG BTC at the balanced tag · entry and size not set",
     "stop": {
-      "price": "under the tag low",
-      "note": "set at the entry · moves to BE when TP1 fills"
+      "price": "just below the low wick",
+      "note": "set when the low candle prints · moves to BE when TP1 fills"
     },
     "risk": "Create",
     "targets": [
       {
         "label": "TP1",
-        "price": "12% above the entry"
+        "price": "$43,528"
       },
       {
         "label": "TP2",
-        "price": "$47,107.70"
-      },
-      {
-        "label": "TP3",
-        "price": "$54,662.80"
-      },
-      {
-        "label": "TP4",
-        "price": "$62,069.80"
-      },
-      {
-        "label": "TP5",
-        "price": "$64,514.20"
+        "price": "$45,750"
       }
     ],
     "clock": {
@@ -1982,16 +2026,16 @@ const DATA = {
     }
   },
   "structure": {
-    "schematic": "No range and no tap count yet: the long side of the realized-to-balanced run · once balanced price ($38,212) is tagged, every past case rebounded at least 20% within 3 days · the plan is TP1 at the bounce, stop to breakeven there, the rest held for higher targets",
-    "taps4h": "none to number · off the entry menu · the entry rule is the 1hr close back above balanced, or the demand-zone retest",
+    "schematic": "No range and no tap count yet: the long side of the realized-to-balanced run · once balanced price ($37,833.20 on 12/3, falling) is tagged, every past case rebounded at least 20% within 3 days · the plan is range 1 only: TP1 at his S/R, stop to breakeven there, TP2 at the range high",
+    "taps4h": "none to number · off the entry menu · the entry rule is the demand-zone retest after the 1hr close back above balanced",
     "taps1h": "—",
-    "entryType": "off-menu · the first 1hr close back above balanced price after price has been under it · a take-off candle (stop distance over 5%) is not chased, the entry is the retest of the top of the demand zone of the low",
+    "entryType": "off-menu · step 1: the first 1hr close back above balanced price after price has been under it (the go signal, not an entry) · step 2: a resting limit at the retest of the top of the demand zone of the low, in every case (Brendan 12/5; replaces the entry on the close)",
     "confirmation": "BTC/VIX second weekly close back above 36.38 (Sun 12/6) is the ratified long signal: BTC at the Sunday close, Schwab at Monday's open"
   },
   "strip": [
     {
-      "if": "balanced price tagged (the short's TP $38,300 fills)",
-      "then": "WATCH FOR THE 1HR CLOSE BACK ABOVE · LONG THERE, SL UNDER THE LOW",
+      "if": "balanced price tagged (the short's last TP $37,900 fills)",
+      "then": "WATCH FOR THE 1HR CLOSE BACK ABOVE · THEN REST THE LIMIT AT THE DEMAND-ZONE TOP, SL BELOW THE WICK",
       "armed": "alert"
     },
     {
@@ -2001,17 +2045,17 @@ const DATA = {
     }
   ],
   "ticket": {
-    "planned": "long on the 1hr close back above balanced · SL under the tag low · TP1 12% above the entry, then SL → BE · rest for $47,107.70 / $54,662.80 / $62,069.80 / $64,514.20 · counts at the entry",
+    "planned": "after the 1hr close back above balanced: limit at the top of the 1hr demand zone of the low · SL just below the low wick · TP1 $43,528, then SL → BE · TP2 $45,750 · counts and split at the entry",
     "actual": "—",
-    "risk": "standard convention, computed when the entry and stop are set"
+    "risk": "set at the entry: contracts = risk ÷ (stop points × 0.01) · $2,000 fits 104 contracts at a 5% stop and 349 at 1.5% · he expects about 3–4× the 105 example (12/5)"
   },
-  "thesisOneLiner": "After the tag of balanced price the rebound has been fast every time. Take the bounce at TP1, move the stop to breakeven, hold the rest for the larger rebounds; on perps first, Schwab at Monday's open.",
+  "thesisOneLiner": "After the tag of balanced price the rebound has been fast every time. He expects a 2018-size bounce, so the targets are range 1: $43,528, stop to breakeven, then $45,750; on perps first, Schwab at Monday's open.",
   "bull": {
     "label": "The plan — long the rebound from balanced price",
     "position": [
       {
-        "k": "Order 1 — at the tag · NOT RESTING",
-        "v": "LONG at the first 1hr close back above balanced · SL under the tag low → BE at TP1 · TP1 12% above the entry (the 2018-size bounce) · TP2 $47,107.70 · TP3 $54,662.80 · TP4 $62,069.80 · TP5 $64,514.20 · counts set at the entry (standard sizing) · TAKE-OFF RULE: stop distance over 5% = no chase, the entry is the retest of the TOP OF THE DEMAND ZONE of the low (the zone = the wick low up to the body of the candle that made it), SL just below the low wick · the zone is drawn on the 1HR candle (Brendan 12/3: checked on his chart, tapped again every time, 2020 on 3/16)"
+        "k": "Order 1 — demand-zone retest · NOT RESTING (the low candle has not printed)",
+        "v": "LONG by limit at the TOP OF THE DEMAND ZONE of the low (the zone = the wick low up to the body of the 1hr candle that made it), placed only after the first 1hr close back above balanced · SL just below the low wick → BE at TP1 · TP1 $43,528 · TP2 $45,750 · counts and split set at the entry"
       },
       {
         "k": "Risk",
@@ -2020,29 +2064,25 @@ const DATA = {
     ],
     "levels": [
       {
-        "name": "Balanced price — the tag (each past weekly low went 2.4–9.8% through it)",
-        "value": "$38,212"
+        "name": "Balanced price — the tag (12/3 CryptoQuant value, falling; past lows went 2.4–9.8% under it within 13 hours)",
+        "value": "$37,833.20"
       },
       {
-        "name": "TP1 — the 2018-size bounce (its 7-day high was 12.3% from the entry, the smallest of the four) · stop → BE here",
-        "value": "entry + 12%"
+        "name": "TP1 — his S/R $43,628 on the Coinbase contract ($43,445 on Bybit), the 2018-size move · 100 points in front · stop → BE here",
+        "value": "$43,528"
       },
       {
-          "name": "TP2 — the 2018-style rebound level on his chart",
-          "value": "$47,107.70"
-        },
-        {
-          "name": "TP3",
-          "value": "$54,662.80"
-        },
-        {
-          "name": "TP4",
-          "value": "$62,069.80"
-        },
-        {
-          "name": "TP5 — the range high area",
-          "value": "$64,514.20"
-        }
+        "name": "TP2 — range 1 high $45,850 on the Coinbase contract ($45,615 on Bybit) · 100 points in front",
+        "value": "$45,750"
+      },
+      {
+        "name": "Range 2 — context only, nothing rests here (first level typed as '5441' [ASK BRENDAN])",
+        "value": "about $54,410 · $58,000"
+      },
+      {
+        "name": "Range 3 — context only",
+        "value": "$63,400 · $66,005"
+      }
     ],
     "triggersLabel": "Steps — in order",
     "triggers": [
@@ -2051,11 +2091,19 @@ const DATA = {
         "status": "pending"
       },
       {
-        "label": "2. Entry and stop written, long on (perps first; Schwab at Monday's open)",
+        "label": "2. First 1hr close back above balanced → the go signal, no entry on the close",
         "status": "pending"
       },
       {
-        "label": "3. TP1 fills → stop to breakeven on the rest",
+        "label": "3. Limit rests at the top of the 1hr demand zone, SL below the wick · long on at the retest (perps first; Schwab at Monday's open)",
+        "status": "pending"
+      },
+      {
+        "label": "4. TP1 fills → stop to breakeven on the rest",
+        "status": "pending"
+      },
+      {
+        "label": "5. TP2 fills → range 1 done",
         "status": "pending"
       }
     ],
@@ -2067,9 +2115,17 @@ const DATA = {
           "caption": "1H BTCUSDT.P Bybit · captured 12/3 19:50 · blue path = the 2018-style worst case (bounce, retest, then higher) · levels labelled · light blue line = balanced price · card levels govern."
         },
         "body": "<ul class=\"snips\"><li>Read: up 10% within 1 day and 20% within 3 days of the low in 5 of 5 (2012, 2014, 2018, 2020, 2022)</li><li>7-day rebound: 67% · 44% · 27% · 85% · 23%</li><li>The low held for good in 2012 and 2020; it broke after a 65% rebound (2014, day 91), 27% (2018, day 11) and 43% (2022, day 143)</li><li>Worst case = 2018: the rebound peaked on day 4, 7.1% under realized price, and the retest went 10.1% BELOW the tag low; his chart draws the retest holding above it</li><li>Why TP1 then BE: the bounce is the 5-of-5 part; whether the low survives was 2 of 5</li><li>Entry test (hourly): the close back above came 1.2–2.6% above balanced with the stop 4.0–5.4% away in 2014 and 2022; in 2018 and 2020 the stop was 12.0% and 24.1% away (take-off) and price came back lower within 20 and 81 hours</li><li>Demand-zone retest: the 1hr zone on his chart was tapped again every time before the move higher (his check); on Bitstamp bars the 4hr zone was tapped 4 of 4 and the wick low then held for 7 days</li><li>Clock: TP1-size rebounds took 1, 1, 4, 1 and 20 days; the higher targets have no time estimate (Brendan: 'the rest can play out longer')</li></ul>"
+      },
+      {
+        "title": "Targets — his ruling 12/5",
+        "chart": {
+          "src": "charts/BTC%20Current/BTCUSDT.P_2026-12-05_12-18%20LONG%201hr%20balanced%20tag%20entry%20path%20and%20range%201%20targets.png",
+          "caption": "1H BTCUSDT.P Bybit · captured 12/5 12:18 · green path = the expected tag, bounce, demand-zone retest and move to range 1 · green labels = his Bybit targets · light blue line = balanced price · the path invalidates, the trade doesn't · card levels govern."
+        },
+        "body": "<ul class=\"snips\"><li>Rule: his S/R levels govern over percentage moves; every order rests 100 points in front of the level</li><li>Read: he expects a 2018-type bounce (December, his read, not tested), so only range 1 is targeted</li><li>Fit: the 2018 bounce topped 14.9% above balanced and the 2022 one 20.4% in the first week; 2014 and 2020 went 40–51%</li><li>Size: set at the entry from the stop distance; over the $2,000 cap needs his written call before the tag</li><li>Open: the split between TP1 and TP2, and whether a runner is kept for range 2</li></ul>"
       }
     ],
-    "notes": "Plan written 12/3 from Brendan's chart and his words in chat. Tested on the hourly bars of 2014, 2018, 2020 and 2022: the stop under the low held 4 of 4 after the close back above; 2018 and 2020 were take-off candles and both came back lower (to 8.3% under and 3.9% above balanced). Take-off threshold 5%, TP1 at the 2018 level and the demand-zone retest are Brendan's (12/3). The zone is the 1hr candle on his chart (his check; on Bitstamp hourly bars 2020 did not come back to it, his chart governs). Dead date = the entry + 58 days, the longest past rebound (2022: the high came on day 58; 2014 day 39, 2018 day 4); structure governs and can end it sooner (Brendan 12/3). Written as a date at the entry."
+    "notes": "Plan written 12/3 from Brendan's chart and his words in chat. Tested on the hourly bars of 2014, 2018, 2020 and 2022: the stop under the low held 4 of 4 after the close back above; 2018 and 2020 were take-off candles and both came back lower (to 8.3% under and 3.9% above balanced). Take-off threshold 5%, TP1 at the 2018 level and the demand-zone retest are Brendan's (12/3). The zone is the 1hr candle on his chart (his check; on Bitstamp hourly bars 2020 did not come back to it, his chart governs). Dead date = the entry + 58 days, the longest past rebound (2022: the high came on day 58; 2014 day 39, 2018 day 4); structure governs and can end it sooner (Brendan 12/3). Written as a date at the entry. TARGETS REPLACED 12/5 (his ruling): the 12%-above-entry TP1 and the 12/3 level list ($47,107.70 / $54,662.80 / $62,069.80 / $64,514.20) are superseded by his S/R levels less 100 points. ENTRY CHANGED 12/5 (his ruling): no entry on the close back above; the close is the go signal and the entry is always the demand-zone retest. His reason: on his chart 2014 also came back to the zone, missing it by under 100 points, which counts by his entry rules, so the retest came in every case. The 5% take-off rule is absorbed by this (there is no chase entry left)."
   },
   "bear": {
     "label": "What kills it",
@@ -2098,6 +2154,334 @@ const DATA = {
   // -----------------------------------------------------------------
   closedTrades: [
 
+{
+  "ticker": "BTC",
+  "direction": "long",
+  "closed": "2026-12-04",
+  "outcome": "loss",
+  "exit": "SL",
+  "capture": {
+    "realizedR": -1.04,
+    "plannedR": 5.0
+  },
+  "pnl": "−$2,259.60 pre-fees — 400 @ $50,460 → avg $49,895.10 (200 @ $49,900.20 · 200 @ $49,890) · fees $318.54 · net −$2,578.14 · −1.04R on $2,180",
+  "postmortem": "Not in Notion yet. Brendan 12/4, in chat: 'we did some bullshit, and I exited early on everything and flipped long for a LTF move on futures, and had a very clear plan and basically the SL was the flip short bc in every case once we broke the low we dumped to the balance, so I exited my short for the long then the long sl hit but now I was able to get into the short with full sizing.'",
+  "rulesChanged": [],
+  "setupTag": "Uncarded Long · Flip Out Of A Working Short · Stopped",
+  "live": {
+    "state": "CLOSED 12/4 13:00 · STOP HIT · −1.04R · FLIP OUT OF A WORKING SHORT",
+    "position": "LONG 4.00 BTC @ $50,460",
+    "stop": {
+      "price": "$49,915",
+      "note": "HIT 12/4 13:00 · filled $49,900.20 / $49,890 · 35 minutes after the entry"
+    },
+    "risk": "−$2,259.60 pre-fees",
+    "targets": [
+      {
+        "label": "TP1 ✘",
+        "cts": 200,
+        "price": "$53,200"
+      },
+      {
+        "label": "TP2 ✘",
+        "cts": 200,
+        "price": "$54,450"
+      }
+    ],
+    "move": {
+      "from": "$50,460",
+      "to": "$54,450",
+      "mark": "$50,755",
+      "markAt": "MFE 12/4 12:00 hour high",
+      "exit": "$49,895.10"
+    }
+  },
+  "structure": {
+    "schematic": "No card and no tap count: a lower-timeframe long taken by closing the realized-to-balanced short · the setup was not recorded [ASK BRENDAN — the lower-timeframe structure]",
+    "taps4h": "none recorded · off the entry menu",
+    "taps1h": "—",
+    "entryType": "off-menu · by hand, 15 minutes after the short was closed"
+  },
+  "ticket": {
+    "planned": "no card · from the orders: 400 @ $50,460 · SL $49,915 · TP $53,200 ×200 / $54,450 ×200",
+    "actual": "400 filled @ $50,460 · 200 SL @ $49,900.20 · 200 SL @ $49,890",
+    "risk": "$2,180 · 5.0R to TP1 · −1.04R realized"
+  },
+  "audit": [
+    {
+      "tag": "56189839",
+      "time": "12/4 12:25",
+      "side": "BUY",
+      "cts": 400,
+      "price": "$50,460",
+      "fee": "$134.83",
+      "note": "by hand · two brackets attached"
+    },
+    {
+      "tag": "a44415ec",
+      "time": "12/4 13:00",
+      "side": "SELL",
+      "cts": 200,
+      "price": "$49,900.20",
+      "fee": "$91.86",
+      "note": "stop · trigger $49,915"
+    },
+    {
+      "tag": "98ad761b",
+      "time": "12/4 13:00",
+      "side": "SELL",
+      "cts": 200,
+      "price": "$49,890",
+      "fee": "$91.85",
+      "note": "stop · trigger $49,915"
+    }
+  ],
+  "thesisOneLiner": "STOPPED 12/4 13:00, −1.04R. A lower-timeframe long with no card, taken by closing a working short; his plan was that the long's stop was the flip back short, and it was, 35 minutes later.",
+  "bull": {
+    "label": "The trade — uncarded long, flipped out of the short",
+    "openPosition": true,
+    "position": [
+      {
+        "k": "Order 1 — by hand · FILLED 12/4 12:25 · STOPPED 13:00",
+        "v": "LONG 400 @ $50,460 · SL $49,915 → out avg $49,895.10 = −$2,259.60 · TP $53,200 ×200 ✘ · TP $54,450 ×200 ✘",
+        "tone": "loss"
+      },
+      {
+        "k": "Risk at entry",
+        "v": "$2,180 · realized −$2,259.60 · −1.04R · fees $318.54",
+        "tone": "loss"
+      },
+      {
+        "k": "The exit that was available",
+        "v": "none on the long · not taking it: the 100 short stayed on, and at the 12/5 11:19 mark ($42,115) it was +$9,846"
+      }
+    ],
+    "levels": [
+      {
+        "name": "Entry",
+        "value": "$50,460"
+      },
+      {
+        "name": "SL — also the level where the short was re-entered",
+        "value": "$49,915"
+      },
+      {
+        "name": "TP1",
+        "value": "$53,200"
+      },
+      {
+        "name": "TP2",
+        "value": "$54,450"
+      }
+    ],
+    "triggersLabel": "Steps — in order",
+    "triggers": [
+      {
+        "label": "1. ✘ 12/4 12:10 — the 100 short closed by hand @ $50,610.50 (+$1,350.95, archived)",
+        "status": "failed"
+      },
+      {
+        "label": "2. ✘ 12/4 12:25 — long 400 @ $50,460 by hand, no card, no gate · entry 5 on the idea",
+        "status": "failed"
+      },
+      {
+        "label": "3. ✘ 12/4 13:00 — stop hit, out avg $49,895.10 · the hour went on to $48,825",
+        "status": "failed"
+      },
+      {
+        "label": "4. ✔ 12/4 13:00–13:11 — short re-entered at the stop: 390 avg $49,745.21 (the live card)",
+        "status": "met"
+      }
+    ],
+    "details": [
+      {
+        "title": "What happened — the flip and what it cost",
+        "body": "<ul class=\"snips\"><li>Read: his plan was a lower-timeframe bounce, with the long's stop doubling as the flip back short (\"in every case once we broke the low we dumped to the balance\")</li><li>Why it was against the live card: the short's own read was that no past case made a new high before the balanced tag, and the targets ($53,200 / $54,450) sat above realized price</li><li>Result: stopped in 35 minutes for −$2,259.60 plus $318.54 in fees; the day's realized result went from +$1,350.95 to −$908.65 gross</li><li>What it bought: the short back on at $49,745.21 with 390 contracts, 2,216 points worse than the 100 that was closed</li></ul>"
+      }
+    ],
+    "notes": "Archived 12/5 from the Coinbase API and Brendan's own account in chat. Not in Notion yet. No card existed at any point."
+  },
+  "bear": {
+    "label": "What killed it",
+    "levels": [
+      {
+        "name": "SL",
+        "value": "$49,915 × 400"
+      }
+    ],
+    "triggersLabel": "If it fires",
+    "triggers": [
+      {
+        "label": "$49,915 traded 12/4 13:00 → stopped on both brackets · the short was re-entered there",
+        "status": "met"
+      }
+    ]
+  }
+},
+{
+  "ticker": "BTC",
+  "direction": "short",
+  "closed": "2026-12-04",
+  "outcome": "win",
+  "exit": "HAND",
+  "capture": {
+    "realizedR": 0.43,
+    "plannedR": 4.3
+  },
+  "pnl": "+$1,350.95 pre-fees — 100 @ $51,961.45 → $50,610.50 by hand · fees $93.80 · net +$1,257.15 · +0.43R on $3,178.55",
+  "postmortem": "Not in Notion yet. Brendan 12/4, in chat: 'we did some bullshit, and I exited early on everything and flipped long for a LTF move on futures, and had a very clear plan and basically the SL was the flip short bc in every case once we broke the low we dumped to the balance, so I exited my short for the long then the long sl hit but now I was able to get into the short with full sizing.'",
+  "rulesChanged": [],
+  "setupTag": "Closed By Hand To Flip Long · Re-Entered Lower",
+  "live": {
+    "state": "CLOSED 12/4 12:10 · BY HAND · +0.43R · CLOSED TO FLIP LONG",
+    "position": "SHORT 1.00 BTC @ $51,961.45",
+    "stop": {
+      "price": "$55,140",
+      "note": "NOT HIT · closed by hand 12/4 12:10 @ $50,610.50"
+    },
+    "risk": "+$1,350.95 pre-fees",
+    "targets": [
+      {
+        "label": "TP ✘",
+        "cts": 100,
+        "price": "$38,300"
+      }
+    ],
+    "clock": {
+      "entered": "2026-12-03",
+      "expectedDays": 3,
+      "deadline": "2026-12-06"
+    },
+    "move": {
+      "from": "$51,961.45",
+      "to": "$38,300",
+      "mark": "$50,015",
+      "markAt": "MFE 12/4 03:00",
+      "exit": "$50,610.50"
+    }
+  },
+  "structure": {
+    "schematic": "No range and no tap count: a signal-pattern trade · the first touch of realized price ($52,869, the 12/3 04:00 ET candle) has run to balanced price ($38,212) inside the same weekly candle 5 of 5 times since 2012 · the target is a line, not a range target",
+    "taps4h": "none to number · off the entry menu",
+    "taps1h": "—",
+    "entryType": "off-menu · marketable limit by hand after attempt 1 was stopped",
+    "confirmation": "the post-touch high ($55,015, 12/3 11:00 ET) is the invalidation: in 4 of 4 past cases on the hourly it was never retaken before the tag"
+  },
+  "ticket": {
+    "planned": "no card before the fill · from the order: 100 @ $51,785 limit · SL $55,140 · TP $38,300 ×100",
+    "actual": "100 filled @ $51,961.45 · 100 closed by hand @ $50,610.50",
+    "risk": "$3,178.55 · 4.3R to the TP · +0.43R realized"
+  },
+  "audit": [
+    {
+      "tag": "37bea5a9",
+      "time": "12/3 15:48",
+      "side": "SELL",
+      "cts": 100,
+      "price": "$51,961.45",
+      "fee": "$47.37",
+      "note": "limit $51,785 · filled above the limit · bracket 43e94c6c OPEN"
+    },
+    {
+      "tag": "43e94c6c",
+      "time": "12/4 12:10",
+      "side": "BUY",
+      "cts": 100,
+      "price": "$50,610.50",
+      "fee": "$46.43",
+      "note": "closed by hand · the bracket order filled (stop $55,140 and TP $38,300 never traded)"
+    }
+  ],
+  "thesisOneLiner": "CLOSED BY HAND 12/4 12:10, +0.43R. The short was closed to flip long for a lower-timeframe move; the long stopped 35 minutes later and the short was re-entered at $49,745.21 with 390.",
+  "bull": {
+    "label": "The trade — realized touch to balanced, attempt 2",
+    "openPosition": true,
+    "position": [
+      {
+        "k": "Order 2 — re-entry by hand · FILLED 12/3 15:48 · CLOSED BY HAND 12/4 12:10",
+        "v": "SHORT 100 @ $51,961.45 → out $50,610.50 = +$1,350.95 · SL $55,140 not hit · TP $38,300 ✘",
+        "tone": "win"
+      },
+      {
+        "k": "Risk at entry",
+        "v": "$3,178.55 · realized +$1,350.95 · +0.43R · fees $93.80",
+        "tone": "win"
+      },
+      {
+        "k": "The exit that was available",
+        "v": "holding: the stop at $55,140 was never hit · at the 12/5 11:19 mark ($42,115) the same 100 contracts were +$9,846"
+      }
+    ],
+    "levels": [
+      {
+        "name": "Entry",
+        "value": "$51,961.45"
+      },
+      {
+        "name": "SL — above the post-touch high $55,015 (12/3 11:00 ET)",
+        "value": "$55,140"
+      },
+      {
+        "name": "TP — just above balanced price ($38,212)",
+        "value": "$38,300"
+      }
+    ],
+    "triggersLabel": "Steps — in order",
+    "triggers": [
+      {
+        "label": "1. ✘ 12/3 14:28 — attempt 1: short 100 @ $51,365 with no card · stop pulled in to $53,210 to get under $2k · stopped 15:14 (archived)",
+        "status": "failed"
+      },
+      {
+        "label": "2. ✔ 12/3 15:48 — Order 2 filled · bracket attached · stop back above the post-touch high",
+        "status": "met"
+      },
+      {
+        "label": "3. ✔ 12/3 evening — card, add plan and scenario table written after the fill",
+        "status": "met"
+      },
+      {
+        "label": "4. ✔ 12/4 02:00 — 1hr close below $51,266 while asleep → no add, as written in the scenario table",
+        "status": "met"
+      },
+      {
+        "label": "5. ✘ 12/4 12:10 — closed by hand @ $50,610.50 to flip long · the long had no card",
+        "status": "failed"
+      },
+      {
+        "label": "6. ✔ 12/4 13:00 — the long stopped and the short was re-entered: 390 avg $49,745.21 (the live card)",
+        "status": "met"
+      }
+    ],
+    "details": [
+      {
+        "title": "The read — the first touch of realized price runs to balanced price",
+        "body": "<ul class=\"snips\"><li>Setup: realized, balanced, terminal price and CVDD from the CryptoQuant query, on the \"BTC Balance Price & Terminal Price\" chart</li><li>Read: after 180+ days without a touch, the first touch of realized price reached balanced price in the same weekly candle 5 of 5 times (Jan 2012, Oct 2014, Nov 2018, Mar 2020, Jun 2022); each weekly low went 2.4–9.8% through it</li><li>Trigger: the touch itself, 12/3 04:00 ET; the entry came 10 and 12 hours later, by hand</li><li>Invalidation: the post-touch high $55,015; 4 of 4 past cases never retook theirs before the tag (it printed 1–2 hours after the touch; this one printed 7 hours after)</li><li>Targets: balanced price $38,212, a 27.7% gap from realized; the past gaps were 19–24%</li><li>Why it is a punt: five cases; today already differs on timing and on the hours spent back above realized</li></ul>"
+      },
+      {
+        "title": "Scenario table — written 12/3 evening, Brendan's rows first",
+        "body": "<ul class=\"snips\"><li>Brendan's rows (12/3 evening, in chat): $55,140 hit = something is different, rethink · a 1hr close below the lowest body → add and move both stops above that candle · if that stop goes it is the retest of realized, re-enter there · a 2020-type candle = no add · chop into Sunday = cut · the fear: wicked out, then it dumps</li></ul><table class=\"scen\"><thead><tr><th>Scenario</th><th>Action</th><th>When</th><th>Exec?</th></tr></thead><tbody><tr><td>$55,140 trades (a new high after the realized touch)</td><td>FLAT by the bracket · \"something is different\", rethink · the budget then allows one half-size confirmation entry</td><td>any time</td><td>YES · order</td></tr><tr><td>1hr CLOSE below $51,266, candle inside the cap</td><td>ADD at the close · move BOTH stops to above that candle's high · size = budget left ÷ (candle high − close)</td><td>awake only</td><td>YES awake · asleep = no add, the original stop stays</td></tr><tr><td>1hr close below $51,266 on a 2020-type candle (stop distance over the cap)</td><td>NO add · the 100 rides alone</td><td>awake only</td><td>YES</td></tr><tr><td>Wick below $51,266 that closes back above</td><td>nothing · not a trigger</td><td>any time</td><td>—</td></tr><tr><td>The tightened stop is hit at the retest of realized from below (the 2022 path)</td><td>the add loses about its stop distance (2.5% in 2022) · RE-ENTER at realized from below, SL above that wick · attempt 4, the last</td><td>awake only</td><td>YES awake</td></tr><tr><td>Wick-out, then a straight dump with no retest</td><td>accepted miss · no chase</td><td>any time</td><td>—</td></tr><tr><td>Balanced is tagged · TP $38,300 fills</td><td>FLAT by the bracket · the long: see the plan card 'Long at the balanced tag' (TP1 $47,107.70, then stop to BE) · every past tag rebounded 20%+ within 3 days</td><td>3 of 5 past tags came on a weekend, 2 on a weeknight evening</td><td>YES · order</td></tr><tr><td>Chop between $51,266 and $55,140 into the weekly close, no tag</td><td>FLAT · \"we know something is different\"</td><td>Sun 12/6 19:00 ET</td><td>MUST · calendar</td></tr><tr><td>Jobs report</td><td>at the desk before the print · no action written in advance</td><td>Fri 12/4 8:30am ET</td><td>YES</td></tr><tr><td>BTC/VIX second weekly close back above 36.38</td><td>the long signal on the ratified rule (BTC at the Sunday close, Schwab at Monday's open) · fits \"dump, then close above\"</td><td>Sun 12/6 close</td><td>YES</td></tr><tr><td>The add's bracket is REJECTED for margin</td><td>place the stop by hand at once, before anything else</td><td>at the add fill</td><td>MUST</td></tr><tr><td>IBIT 4 DEC puts (Schwab: 88 × 25P, 13 × 29P)</td><td>sell limits resting from the open · out of what is left by 3:00–3:30pm · never let one expire in the money</td><td>Fri 12/4</td><td>YES</td></tr><tr><td>Anything not above</td><td>FLAT · rewrite in the morning</td><td>any time</td><td>MUST</td></tr></tbody></table><div class=\"scen-verdict\">RESTS: the bracket (stop $55,140 / TP $38,300) is exchange-enforced · the add and the re-entry are awake-only · size stays 100 (Brendan 12/3)</div>"
+      }
+    ],
+    "notes": "Archived 12/5 from the Coinbase API and Brendan's own account in chat. Not in Notion yet. The card itself was written 12/3 after the fill; the entry stays on record as unplanned."
+  },
+  "bear": {
+    "label": "What killed it",
+    "levels": [
+      {
+        "name": "SL (not hit)",
+        "value": "$55,140 × 100"
+      }
+    ],
+    "triggersLabel": "If it fires",
+    "triggers": [
+      {
+        "label": "Not the stop: closed by hand 12/4 12:10 to flip long",
+        "status": "met"
+      }
+    ]
+  }
+},
 {
   "ticker": "BTC",
   "direction": "short",
