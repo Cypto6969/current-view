@@ -2013,12 +2013,16 @@ const DATA = {
     "risk": "Create",
     "targets": [
       {
-        "label": "TP1",
+        "label": "TP1 · 55%",
         "price": "$43,528"
       },
       {
-        "label": "TP2",
+        "label": "TP2 · 30%",
         "price": "$45,750"
+      },
+      {
+        "label": "TP3 · 15%",
+        "price": "$54,310"
       }
     ],
     "clock": {
@@ -2026,7 +2030,7 @@ const DATA = {
     }
   },
   "structure": {
-    "schematic": "No range and no tap count yet: the long side of the realized-to-balanced run · once balanced price ($37,833.20 on 12/3, falling) is tagged, every past case rebounded at least 20% within 3 days · the plan is range 1 only: TP1 at his S/R, stop to breakeven there, TP2 at the range high",
+    "schematic": "No range and no tap count yet: the long side of the realized-to-balanced run · once balanced price ($37,833.20 on 12/3, falling) is tagged, every past case rebounded at least 20% within 3 days · the plan: 55% at TP1 (his S/R), stop to breakeven there, 30% at the range 1 high, a 15% runner for range 2",
     "taps4h": "none to number · off the entry menu · the entry rule is the demand-zone retest after the 1hr close back above balanced",
     "taps1h": "—",
     "entryType": "off-menu · step 1: the first 1hr close back above balanced price after price has been under it (the go signal, not an entry) · step 2: a resting limit at the retest of the top of the demand zone of the low, in every case (Brendan 12/5; replaces the entry on the close)",
@@ -2045,17 +2049,17 @@ const DATA = {
     }
   ],
   "ticket": {
-    "planned": "after the 1hr close back above balanced: limit at the top of the 1hr demand zone of the low · SL just below the low wick · TP1 $43,528, then SL → BE · TP2 $45,750 · counts and split at the entry",
+    "planned": "after the 1hr close back above balanced: limit at the top of the 1hr demand zone of the low · SL just below the low wick · TP1 $43,528 ×55%, then SL → BE · TP2 $45,750 ×30% · TP3 $54,310 ×15% (runner) · counts = the fill × those shares, rounded",
     "actual": "—",
     "risk": "set at the entry: contracts = risk ÷ (stop points × 0.01) · $2,000 fits 104 contracts at a 5% stop and 349 at 1.5% · he expects about 3–4× the 105 example (12/5)"
   },
-  "thesisOneLiner": "After the tag of balanced price the rebound has been fast every time. He expects a 2018-size bounce, so the targets are range 1: $43,528, stop to breakeven, then $45,750; on perps first, Schwab at Monday's open.",
+  "thesisOneLiner": "After the tag of balanced price the rebound has been fast every time. He expects a 2018-size bounce: 55% off at $43,528 with the stop to breakeven, 30% at $45,750, and a 15% runner for range 2; on perps first, Schwab at Monday's open.",
   "bull": {
     "label": "The plan — long the rebound from balanced price",
     "position": [
       {
         "k": "Order 1 — demand-zone retest · NOT RESTING (the low candle has not printed)",
-        "v": "LONG by limit at the TOP OF THE DEMAND ZONE of the low (the zone = the wick low up to the body of the 1hr candle that made it), placed only after the first 1hr close back above balanced · SL just below the low wick → BE at TP1 · TP1 $43,528 · TP2 $45,750 · counts and split set at the entry"
+        "v": "LONG by limit at the TOP OF THE DEMAND ZONE of the low (the zone = the wick low up to the body of the 1hr candle that made it), placed only after the first 1hr close back above balanced · SL just below the low wick → BE at TP1 · TP1 $43,528 ×55% · TP2 $45,750 ×30% · TP3 $54,310 ×15% (runner) · counts = the fill × those shares, written at the entry"
       },
       {
         "k": "Risk",
@@ -2076,8 +2080,8 @@ const DATA = {
         "value": "$45,750"
       },
       {
-        "name": "Range 2 — context only, nothing rests here (first level typed as '5441' [ASK BRENDAN])",
-        "value": "about $54,410 · $58,000"
+        "name": "TP3 — the runner · range 2 level read as $54,410 (typed '5441', confirm) · 100 points in front · the second range 2 level $58,000 is context",
+        "value": "$54,310"
       },
       {
         "name": "Range 3 — context only",
@@ -2103,7 +2107,7 @@ const DATA = {
         "status": "pending"
       },
       {
-        "label": "5. TP2 fills → range 1 done",
+        "label": "5. TP2 fills → 30% off · the 15% runner rides at breakeven for $54,310",
         "status": "pending"
       }
     ],
@@ -2122,7 +2126,7 @@ const DATA = {
           "src": "charts/BTC%20Current/BTCUSDT.P_2026-12-05_12-18%20LONG%201hr%20balanced%20tag%20entry%20path%20and%20range%201%20targets.png",
           "caption": "1H BTCUSDT.P Bybit · captured 12/5 12:18 · green path = the expected tag, bounce, demand-zone retest and move to range 1 · green labels = his Bybit targets · light blue line = balanced price · the path invalidates, the trade doesn't · card levels govern."
         },
-        "body": "<ul class=\"snips\"><li>Rule: his S/R levels govern over percentage moves; every order rests 100 points in front of the level</li><li>Read: he expects a 2018-type bounce (December, his read, not tested), so only range 1 is targeted</li><li>Fit: the 2018 bounce topped 14.9% above balanced and the 2022 one 20.4% in the first week; 2014 and 2020 went 40–51%</li><li>Size: set at the entry from the stop distance; over the $2,000 cap needs his written call before the tag</li><li>Open: the split between TP1 and TP2, and whether a runner is kept for range 2</li></ul>"
+        "body": "<ul class=\"snips\"><li>Rule: his S/R levels govern over percentage moves; every order rests 100 points in front of the level</li><li>Read: he expects a 2018-type bounce (December, his read, not tested), so most of the size comes off in range 1</li><li>Split (his ruling 12/5): 55% of the contracts at TP1, 30% at TP2, 15% as a runner for range 2</li><li>Fit: the 2018 bounce topped 14.9% above balanced and the 2022 one 20.4% in the first week; 2014 and 2020 went 40–51%</li><li>Size: set at the entry from the stop distance; over the $2,000 cap needs his written call before the tag</li></ul>"
       }
     ],
     "notes": "Plan written 12/3 from Brendan's chart and his words in chat. Tested on the hourly bars of 2014, 2018, 2020 and 2022: the stop under the low held 4 of 4 after the close back above; 2018 and 2020 were take-off candles and both came back lower (to 8.3% under and 3.9% above balanced). Take-off threshold 5%, TP1 at the 2018 level and the demand-zone retest are Brendan's (12/3). The zone is the 1hr candle on his chart (his check; on Bitstamp hourly bars 2020 did not come back to it, his chart governs). Dead date = the entry + 58 days, the longest past rebound (2022: the high came on day 58; 2014 day 39, 2018 day 4); structure governs and can end it sooner (Brendan 12/3). Written as a date at the entry. TARGETS REPLACED 12/5 (his ruling): the 12%-above-entry TP1 and the 12/3 level list ($47,107.70 / $54,662.80 / $62,069.80 / $64,514.20) are superseded by his S/R levels less 100 points. ENTRY CHANGED 12/5 (his ruling): no entry on the close back above; the close is the go signal and the entry is always the demand-zone retest. His reason: on his chart 2014 also came back to the zone, missing it by under 100 points, which counts by his entry rules, so the retest came in every case. The 5% take-off rule is absorbed by this (there is no chase entry left)."
